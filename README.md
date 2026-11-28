@@ -1404,7 +1404,7 @@ End-to-end still needs a system: install via abapGit and run
 
 Issues and pull requests are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md)
 and, for the rules of the code, [AGENTS.md](AGENTS.md). Security issues:
-[SECURITY.md](SECURITY.md).
+the [security policy](https://github.com/abap2UI5-addons/rap-ext/security/policy).
 
 ## License
 
