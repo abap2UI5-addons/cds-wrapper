@@ -290,8 +290,6 @@ CLASS z2ui5_cl_rap_fcl_client IMPLEMENTATION.
   METHOD z2ui5_if_client~_bind.
     result = mi_client->_bind( val                  = val
                                path                 = path
-                               custom_mapper        = custom_mapper
-                               custom_filter        = custom_filter
                                tab                  = tab
                                tab_index            = tab_index
                                switch_default_model = switch_default_model
