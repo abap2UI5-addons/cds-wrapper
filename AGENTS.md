@@ -87,7 +87,9 @@ as CI does.
   pinned release exactly - 1.151.0 removed `_bind_edit`, the
   `*_model_update` methods and `window_get_row`, changed `window_bind_tab`
   (`total`, `event`) and added `get_start_param`, `check_nav_pending`,
-  `get_nav_tag`, `check_on_nav_back`, `timer_set` and `timer_stop`. A core
+  `get_nav_tag`, `check_on_nav_back`, `timer_set` and `timer_stop`;
+  1.152.0 removes `_event_client`, which both classes no longer implement -
+  so this repository goes with the bump to 1.152.0, not before. A core
   release that changes the interface turns `lint` red in the bump's pull
   request: move both classes with it, and prefix every backend event the
   client hands on with its column (`to_column_event`), as `_event` does.

@@ -280,13 +280,6 @@ CLASS z2ui5_cl_rap_fcl_client IMPLEMENTATION.
   ENDMETHOD.
 
 
-  METHOD z2ui5_if_client~_event_client.
-    result = mi_client->_event_client( val   = val
-                                       view  = view
-                                       t_arg = t_arg ).
-  ENDMETHOD.
-
-
   METHOD z2ui5_if_client~_bind.
     result = mi_client->_bind( val                  = val
                                path                 = path
