@@ -109,9 +109,6 @@ CLASS ltd_client IMPLEMENTATION.
     result = |EV:{ val }|.
   ENDMETHOD.
 
-  METHOD z2ui5_if_client~_event_client.
-  ENDMETHOD.
-
   METHOD z2ui5_if_client~_bind.
     result = `{/BOUND}`.
   ENDMETHOD.
