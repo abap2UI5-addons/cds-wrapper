@@ -146,8 +146,9 @@ test again per release.
 `CONVERT KEY` are needed in their dynamic form, because the entity is only
 known at runtime, and abaplint parses only the static forms. A maintainer
 decision of 2026-10 (third round) took the first way out: one small class
-per statement (`z2ui5_cl_rap_eml_perm`, `_read`, `_key`), its `.abap` file
-in `global.noIssues` of `abaplint.jsonc`, called dynamically from
+per statement (`z2ui5_cl_rap_eml_perm`, `_read`, `_key`), the `.abap` files
+of `_read` and `_key` in `global.noIssues` of `abaplint.jsonc` (abaplint
+parses `GET PERMISSIONS OPERATIONS` since 2.120.125), called dynamically from
 `z2ui5_cl_rap_eml` (`CALL METHOD (class)=>(method)` in a `TRY`), so that a
 system where one does not activate only loses its feature - at the price of
 code no gate reads (docs/system-test.md, 1). The other way out - the
