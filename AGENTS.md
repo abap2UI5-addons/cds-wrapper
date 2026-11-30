@@ -81,15 +81,18 @@ as CI does.
   `scripts/core-pin.mjs`; `bump-deps.yaml` moves it monthly, in its one
   pull request whose checks lint against the new tag (`bump-core.yml` by hand), and the scheduled run of `ci.yaml` lints against
   the core's `main` as the canary. Do not drop the key: abaplint then clones
-  `main` silently. **The pin is at least 1.151.0:** `z2ui5_cl_rap_fcl_client`
+  `main` silently. **The pin is `main` for now, then at least 1.152.0:** `z2ui5_cl_rap_fcl_client`
   and the test double in `z2ui5_cl_rap_fcl.clas.testclasses.abap` implement
   every method of `z2ui5_if_client`, so they follow the interface of the
   pinned release exactly - 1.151.0 removed `_bind_edit`, the
   `*_model_update` methods and `window_get_row`, changed `window_bind_tab`
   (`total`, `event`) and added `get_start_param`, `check_nav_pending`,
   `get_nav_tag`, `check_on_nav_back`, `timer_set` and `timer_stop`;
-  1.152.0 removes `_event_client`, which both classes no longer implement -
-  so this repository goes with the bump to 1.152.0, not before. A core
+  1.152.0 removes `_event_client`, which both classes no longer implement
+  - so the pin is `main` (committed) until 1.152.0 is released:
+  `core-pin.mjs next`, which `bump-deps.yaml` and `bump-core.yml` use,
+  answers `main` while the newest release is older than its `MIN_RELEASE`,
+  and that release once it exists. A core
   release that changes the interface turns `lint` red in the bump's pull
   request: move both classes with it, and prefix every backend event the
   client hands on with its column (`to_column_event`), as `_event` does.

@@ -1,5 +1,6 @@
 # Moves the abap2UI5 release this addon is checked against (the "branch" key
-# of the core dependency in abaplint.jsonc) to the newest release tag, and
+# of the core dependency in abaplint.jsonc) to the newest release tag (or
+# keeps main while no release has what the code needs - core-pin.mjs next), and
 # opens a pull request - but only after abaplint passed on the new tag, so a
 # framework release that breaks this addon fails here instead of landing on
 # main. abap2UI5 CONVENTIONS §9: a pin nobody moves is its own defect.
@@ -34,7 +35,8 @@ jobs:
       run: |
         set -euo pipefail
         CURRENT=$(node scripts/core-pin.mjs get)
-        LATEST=$(node scripts/core-pin.mjs latest)
+        # main until a release has what the code needs (MIN_RELEASE)
+        LATEST=$(node scripts/core-pin.mjs next)
         echo "version=$LATEST" >> "$GITHUB_OUTPUT"
         if [ "$CURRENT" = "$LATEST" ]; then
           echo "changed=false" >> "$GITHUB_OUTPUT"

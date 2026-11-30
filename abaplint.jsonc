@@ -17,15 +17,17 @@
       "files": "/src/**/*.*"
     },
     {
-      // A release tag, not main: users install a release next to this addon
-      // (abap2UI5 CONVENTIONS §9). scripts/core-pin.mjs reads and moves it,
-      // bump-deps.yaml moves it monthly in a pull request whose checks lint
-      // against the new tag, and the weekly canary run of ci.yaml lints once
-      // against main.
-      // 1.151.0 at least: the column layout's client implements every method
-      // of z2ui5_if_client, and that release changed the interface.
+      // A release tag where one fits: users install a release next to this
+      // addon (abap2UI5 CONVENTIONS §9). scripts/core-pin.mjs reads and moves
+      // it, bump-deps.yaml moves it monthly (core-pin.mjs next) in a pull
+      // request whose checks lint against the new pin, and the weekly canary
+      // run of ci.yaml lints once against main.
+      // main for now: the column layout's client implements every method of
+      // z2ui5_if_client, and main has dropped _event_client, which 1.151.0
+      // still has - `next` keeps main until a release of at least
+      // MIN_RELEASE (core-pin.mjs, 1.152.0) exists.
       "url": "https://github.com/abap2UI5/abap2UI5",
-      "branch": "1.151.0",
+      "branch": "main",
       "folder": "/abap2UI5",
       "files": "/src/**/*.*"
     }
