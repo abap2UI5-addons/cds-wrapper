@@ -9,6 +9,7 @@ name: deploy-pages
 on:
   push:
     branches: [main]
+    # CHANGELOG.md only: the site renders a changelog page from it, not from a changelog.txt
     paths:
       - 'site/**'
       - 'README.md'

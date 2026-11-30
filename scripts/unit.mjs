@@ -12,7 +12,8 @@
  *     third round, the tree (the order of its rows, expand and collapse) and
  *     the flexible column layout (which column an event reaches, what opens
  *     and closes a column - with test doubles of the floorplans and the
- *     client). The view builder's runtime is not reached: it needs the
+ *     client), and the start app of the deep links (how it maps the
+ *     parameters of a URL). The view builder's runtime is not reached: it needs the
  *     core's context class, which is not transpiled here.
  *   - CORE, the public API of the abap2UI5 release abaplint.jsonc pins
  *     (src/02: the app and client interfaces, the view builder) - what the
