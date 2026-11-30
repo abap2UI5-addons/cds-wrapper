@@ -101,7 +101,8 @@ as CI does.
   report and object page (order, filters, views, columns, sections, the rows
   and the context of a child - on metadata set by hand, through `LOCAL
   FRIENDS`), the tree and the column layout's routing (with test doubles of
-  a floorplan and of the client). Logic that needs no system belongs there
+  a floorplan and of the client), and how the deep links' start app maps
+  its parameters (`z2ui5_cl_rap_start`). Logic that needs no system belongs there
   so it can be tested; an SAP object the runtime lacks, and a class not in `UNITS`
   (`z2ui5_cl_rap_eml` - the transpiler has no EML), compiles to a runtime
   error in the code that uses it, so a test must not reach one. Four
