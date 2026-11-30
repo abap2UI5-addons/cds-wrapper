@@ -51,7 +51,7 @@ npx abap2ui5lint --no-render    # fast loop, no browser
 as CI does.
 
 - `scripts/cloud.mjs` writes `build/cloud` - `src/` with the files of
-  `cloud/` in place, `.abapgit.xml`, a README - and fails when a file in
+  `cloud/` in place and `.abapgit.xml` - and fails when a file in
   `cloud/` replaces nothing, when a replaced class's PUBLIC SECTION differs
   from its on-premise version, or when ABAP code or a DDL source in the
   build names an on-premise object of its `FORBIDDEN` list outside a

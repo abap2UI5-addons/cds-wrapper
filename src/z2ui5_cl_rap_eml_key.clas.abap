@@ -2,8 +2,8 @@
 "! numbering, which exists only while the save runs: COMMIT ENTITIES BEGIN,
 "! CONVERT KEY, COMMIT ENTITIES END, and nothing else. abaplint parses
 "! none of it, so this file is in global.noIssues of abaplint.jsonc and no
-"! gate reads it; its syntax is written from the ABAP keyword documentation
-"! and NOT verified in a system (docs/system-test.md, 1).
+"! gate reads it; its syntax was verified by the system test on an ABAP
+"! Cloud system, 2026-11-17 (docs/system-test.md, 1).
 "! z2ui5_cl_rap_eml calls it dynamically (cs_dynamic-convert_key) inside a
 "! TRY: where it does not activate, the commit runs without the key and a
 "! created record is found by its administrative fields, as before.

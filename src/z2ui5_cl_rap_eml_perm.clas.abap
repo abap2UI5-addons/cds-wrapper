@@ -1,10 +1,9 @@
 "! GET PERMISSIONS in its dynamic form - this one statement and nothing
-"! else. abaplint parses only the static forms, so this file is in
-"! global.noIssues of abaplint.jsonc and no gate reads it; its syntax is
-"! written from the ABAP keyword documentation and NOT verified in a system
-"! (docs/system-test.md, 1). z2ui5_cl_rap_eml calls it dynamically
-"! (cs_dynamic-permissions) inside a TRY: where it does not activate, the
-"! floorplans only lose feature control.
+"! else. abaplint parses it since 2.120.125, so this file is checked in
+"! full; its syntax was verified by the system test on an ABAP Cloud
+"! system, 2026-11-17 (docs/system-test.md, 1). z2ui5_cl_rap_eml calls
+"! it dynamically (cs_dynamic-permissions) inside a TRY: where it does not
+"! activate, the floorplans only lose feature control.
 CLASS z2ui5_cl_rap_eml_perm DEFINITION
   PUBLIC
   FINAL
