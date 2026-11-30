@@ -19,8 +19,9 @@
     {
       // A release tag, not main: users install a release next to this addon
       // (abap2UI5 CONVENTIONS §9). scripts/core-pin.mjs reads and moves it,
-      // bump-core.yml moves it weekly after the gates passed on the new tag,
-      // and the weekly canary in abap-standard.yaml runs once against main.
+      // bump-deps.yaml moves it monthly in a pull request whose checks lint
+      // against the new tag, and the weekly canary run of ci.yaml lints once
+      // against main.
       // 1.151.0 at least: the column layout's client implements every method
       // of z2ui5_if_client, and that release changed the interface.
       "url": "https://github.com/abap2UI5/abap2UI5",

@@ -16,9 +16,9 @@
  *   node scripts/core-pin.mjs set <ref>     pin a tag (or `main` for the canary)
  *   node scripts/core-pin.mjs latest        print the newest release tag
  *
- * `set main` is what the weekly canary run in abap-standard.yaml does in its own
- * checkout - it is never committed. bump-core.yml moves the pin to `latest`
- * after the gates passed on it.
+ * `set main` is what the weekly canary run of ci.yaml does in its own
+ * checkout - it is never committed. bump-deps.yaml (monthly) and bump-core.yml
+ * (by hand) move the pin to `latest`, and the gates run on it.
  *
  * abaplint-cloud.jsonc (npm run lint:cloud) names the same release: `set`
  * moves it there too, `get` reads abaplint.jsonc and fails when the two
@@ -26,6 +26,8 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const FILE = new URL('../abaplint.jsonc', import.meta.url);
 const CLOUD_FILE = new URL('../abaplint-cloud.jsonc', import.meta.url);
@@ -35,11 +37,12 @@ const PIN = /("branch":\s*")([^"]+)(")/;
 
 function read(file = FILE) {
   const text = readFileSync(file, 'utf8');
+  const name = basename(fileURLToPath(file));
   const at = text.indexOf(`"url": "${CORE}"`);
-  if (at < 0) throw new Error(`abaplint.jsonc: no dependency on ${CORE}`);
+  if (at < 0) throw new Error(`${name}: no dependency on ${CORE}`);
   const block = text.slice(at, text.indexOf('}', at));
   const m = block.match(PIN);
-  if (!m) throw new Error('abaplint.jsonc: the core dependency has no "branch" key');
+  if (!m) throw new Error(`${name}: the core dependency has no "branch" key`);
   return { text, at, block, ref: m[2] };
 }
 

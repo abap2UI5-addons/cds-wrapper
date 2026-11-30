@@ -57,6 +57,6 @@ jobs:
         title: 'Bump the abap2UI5 core pin to ${{ steps.pin.outputs.version }}'
         commit-message: 'Bump the abap2UI5 core pin to ${{ steps.pin.outputs.version }}'
         body: |
-          Weekly move of the abap2UI5 release this addon is checked against
+          Move of the abap2UI5 release this addon is checked against
           (`abaplint.jsonc`) to ${{ steps.pin.outputs.version }}. abaplint ran
           against the new tag in the workflow that opened this pull request.
