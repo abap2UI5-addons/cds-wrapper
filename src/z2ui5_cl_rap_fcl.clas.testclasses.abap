@@ -116,10 +116,6 @@ CLASS ltd_client IMPLEMENTATION.
   METHOD z2ui5_if_client~_bind_path.
   ENDMETHOD.
 
-  METHOD z2ui5_if_client~window_bind_tab.
-    result = |WIN:{ event }|.
-  ENDMETHOD.
-
   METHOD z2ui5_if_client~follow_up_action.
   ENDMETHOD.
 
@@ -357,22 +353,13 @@ CLASS ltcl_fcl IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals( exp = `SAVE` act = li_proxy->get( )-event ).
     cl_abap_unit_assert=>assert_true( li_proxy->check_app_prev_stack( ) ).
 
-    "and in the events the browser raises by itself: a windowed table, a timer
-    DATA lt_rows TYPE string_table.
-    cl_abap_unit_assert=>assert_equals( exp = `WIN:MID~ROWS`
-                                        act = li_proxy->window_bind_tab( val   = lt_rows
-                                                                         total = 0
-                                                                         event = `ROWS` ) ).
+    "and in the event the browser raises by itself: a timer
     li_proxy->timer_set( event    = `TICK`
                          delay_ms = 1000 ).
     cl_abap_unit_assert=>assert_equals( exp = `MID~TICK` act = mo_client->mv_timer ).
     li_proxy->timer_set( event    = ``
                          delay_ms = 0 ).
     cl_abap_unit_assert=>assert_initial( mo_client->mv_timer ).
-    cl_abap_unit_assert=>assert_equals( exp = `WIN:`
-                                        act = li_proxy->window_bind_tab( val   = lt_rows
-                                                                         total = 0
-                                                                         event = `` ) ).
 
     "the event a message box or a toast raises when it closes is the column's
     li_proxy->message_box_display( text    = `?`
