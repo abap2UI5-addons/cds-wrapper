@@ -4,9 +4,6 @@ node_modules/
 # the `badges` branch - never committed here
 .github/badges/
 .unit/
-site/node_modules/
-site/.vitepress/cache/
-site/.vitepress/dist/
 build/
 
 # the shared CI template: the sibling checkouts of .github/ci/pin-deps.mjs
