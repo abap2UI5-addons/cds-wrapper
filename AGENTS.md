@@ -88,7 +88,8 @@ as CI does.
   `*_model_update` methods and `window_get_row`, changed `window_bind_tab`
   (`total`, `event`) and added `get_start_param`, `check_nav_pending`,
   `get_nav_tag`, `check_on_nav_back`, `timer_set` and `timer_stop`;
-  1.152.0 removes `_event_client`, which both classes no longer implement
+  1.152.0 removes `_event_client`, which both classes no longer implement,
+  and the core's `main` after it removes `window_bind_tab`, likewise
   - so the pin is `main` (committed) until 1.152.0 is released:
   `core-pin.mjs next`, which `bump-deps.yaml` and `bump-core.yml` use,
   answers `main` while the newest release is older than its `MIN_RELEASE`,

@@ -6,7 +6,7 @@
 "! - view_display keeps the view (mv_view) - the host puts the views of
 "!   its columns into one
 "! - _event names the column (z2ui5_cl_rap_util=>to_column_event), and
-"!   so do the events of window_bind_tab, timer_set and the onclose of
+"!   so do the events of timer_set and the onclose of
 "!   message_box_display and message_toast_display; get, get_event
 "!   and check_on_event answer the event without it - so the host knows
 "!   which floorplan an event is for, and the floorplan sees its own
@@ -294,16 +294,6 @@ CLASS z2ui5_cl_rap_fcl_client IMPLEMENTATION.
 
   METHOD z2ui5_if_client~_bind_path.
     result = mi_client->_bind_path( val ).
-  ENDMETHOD.
-
-
-  METHOD z2ui5_if_client~window_bind_tab.
-    "the browser's requests are events of the column, like _event
-    result = mi_client->window_bind_tab(
-                 val    = val
-                 total  = total
-                 event  = column_event( event )
-                 window = window ).
   ENDMETHOD.
 
 
