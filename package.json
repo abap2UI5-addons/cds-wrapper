@@ -1,5 +1,5 @@
 {
-  "name": "abap2ui5-rap-ext",
+  "name": "abap2ui5-rap-runtime",
   "private": true,
   "version": "1.0.0",
   "description": "Fiori-Elements-style floorplans generated at runtime from CDS views and their UI annotations, rendered with abap2UI5.",
@@ -13,13 +13,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/abap2UI5-addons/rap-ext.git"
+    "url": "git+https://github.com/abap2UI5-addons/rap-runtime.git"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/abap2UI5-addons/rap-ext/issues"
+    "url": "https://github.com/abap2UI5-addons/rap-runtime/issues"
   },
-  "homepage": "https://github.com/abap2UI5-addons/rap-ext#readme",
+  "homepage": "https://github.com/abap2UI5-addons/rap-runtime#readme",
   "devDependencies": {
     "@abap2ui5/linter": "^0.13.0",
     "@abap2ui5/linter-render": "^0.13.0",

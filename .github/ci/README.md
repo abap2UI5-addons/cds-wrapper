@@ -11,11 +11,11 @@ checks exist at all, and in fixes that reached some copies and not others
 copy. An addon calls it with the checks it has; a fix made here reaches every
 addon with the next bump of its pin.
 
-It lives in rap-ext because it has to live in an existing repository of the
-organisation, and rap-ext is the one addon without GitHub releases of its own:
-**the releases of rap-ext are the releases of this template** (`ci-v1.0.0`,
+It lives in rap-runtime because it has to live in an existing repository of the
+organisation, and rap-runtime is the one addon without GitHub releases of its own:
+**the releases of rap-runtime are the releases of this template** (`ci-v1.0.0`,
 ...), which is what lets the monthly bump move every caller's pin with no
-change to `update-deps.mjs` (below). If rap-ext ever needs releases of its
+change to `update-deps.mjs` (below). If rap-runtime ever needs releases of its
 own, the template moves to `abap2UI5-addons.github.io` - the natural long-term
 home, and a find-and-replace of the `uses:` lines in the callers.
 
@@ -112,9 +112,9 @@ says - `"branch": "main"`, or a release tag moved by `scripts/core-pin.mjs`.
 Locally, to lint exactly what CI lints:
 
 ```sh
-node <a checkout of rap-ext>/.github/ci/pin-deps.mjs    # fills the folders, .deps/
+node <a checkout of rap-runtime>/.github/ci/pin-deps.mjs    # fills the folders, .deps/
 npm run check
-node <a checkout of rap-ext>/.github/ci/pin-deps.mjs clean
+node <a checkout of rap-runtime>/.github/ci/pin-deps.mjs clean
 ```
 
 `.deps/` and `.ci-template/` belong in the addon's `.gitignore`.
@@ -145,15 +145,15 @@ abap2UI5, never in an addon: a local edit is pulled over next month.
   release in a comment:
 
   ```yaml
-  uses: abap2UI5-addons/rap-ext/.github/workflows/addon-check.yaml@<sha> # ci-v1.0.0
+  uses: abap2UI5-addons/rap-runtime/.github/workflows/addon-check.yaml@<sha> # ci-v1.0.0
   ```
 
   `update-deps.mjs --actions` (the monthly pull request) moves every
   `uses: owner/repo...@<sha> # <tag>` to the latest release of `owner/repo` -
-  for these lines, the latest release of rap-ext; the moves under
+  for these lines, the latest release of rap-runtime; the moves under
   `.github/workflows` reach the pull request only when the addon has the
   `DEPS_TOKEN` secret. A fix here is therefore: merge, publish a release `ci-vX.Y.Z` of
-  rap-ext, and every addon picks it up in its next monthly pull request (or
+  rap-runtime, and every addon picks it up in its next monthly pull request (or
   at once: dispatch its `bump-deps`).
 
 The reusable workflows find `pin-deps.mjs` at the commit the caller pinned
@@ -187,7 +187,7 @@ no second pin to keep in step.
      check:
        permissions:
          contents: write
-       uses: abap2UI5-addons/rap-ext/.github/workflows/addon-check.yaml@<sha> # ci-v1.0.0
+       uses: abap2UI5-addons/rap-runtime/.github/workflows/addon-check.yaml@<sha> # ci-v1.0.0
        with:
          abaplint: '["./abaplint.jsonc", ".github/abaplint/abap_cloud.jsonc"]'
          unit: true
@@ -210,5 +210,5 @@ no second pin to keep in step.
 `ci-template.yaml` runs actionlint over every workflow here
 (`.github/actionlint.yaml` holds the one exception: actionlint 1.7.12 does not
 know `job.workflow_*` yet) and `node --test ".github/ci/*.test.mjs"`.
-`ci.yaml` calls the template locally (`uses: ./...`), so rap-ext runs every
+`ci.yaml` calls the template locally (`uses: ./...`), so rap-runtime runs every
 change of the template on itself before a release reaches an addon.

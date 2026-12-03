@@ -1,4 +1,4 @@
-"! Everything rap-ext reads or calls that ABAP Cloud does not release, in
+"! Everything rap-runtime reads or calls that ABAP Cloud does not release, in
 "! one class: the annotation service CL_DD_DDL_ANNOTATION_SERVICE, the
 "! dictionary (GET_DDIC_FIELD_LIST / DDFIELDS, GET_DDIC_FIXED_VALUES /
 "! DDFIXVALUES, DD02L, DDDDLSRC, DDLDEPENDENCY) and the maintenance path of

@@ -1,8 +1,8 @@
-"! Everything rap-ext reads or calls that ABAP Cloud does not release, in
+"! Everything rap-runtime reads or calls that ABAP Cloud does not release, in
 "! one class - this is the CLOUD version. It stands in for
 "! src/z2ui5_cl_rap_platform.clas.abap (the on-premise version, on main)
 "! on the branch cloud, which scripts/cloud.mjs builds from main: the same
-"! public section, and nothing on-premise behind it. What rap-ext does in
+"! public section, and nothing on-premise behind it. What rap-runtime does in
 "! ABAP Cloud instead - the XCO reader z2ui5_cl_rap_anno_xco for the
 "! annotations, associations, labels, key flags and fixed values, a
 "! database table read-only - is decided in z2ui5_cl_rap_util and the
