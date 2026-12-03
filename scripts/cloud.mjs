@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * cloud — builds the ABAP Cloud version of rap-ext into build/cloud and
+ * cloud — builds the ABAP Cloud version of rap-runtime into build/cloud and
  * checks it; with `apply`, also writes the files of cloud/ into src/ - what
  * the workflow cloud-branch.yaml commits on top of main and force-pushes as
  * the branch `cloud` (main plus one commit, like the 702 branch of
@@ -41,7 +41,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'build', 'cloud');
 const OVERRIDES = join(ROOT, 'cloud');
 
-// the on-premise objects rap-ext uses - all of them belong in the
+// the on-premise objects rap-runtime uses - all of them belong in the
 // on-premise version of z2ui5_cl_rap_platform and nowhere else
 const FORBIDDEN = [
   'CL_DD_DDL_ANNOTATION_SERVICE',

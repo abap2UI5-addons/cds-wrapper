@@ -1,4 +1,4 @@
-# The branch `cloud` - rap-ext for ABAP Cloud: main plus one commit that
+# The branch `cloud` - rap-runtime for ABAP Cloud: main plus one commit that
 # puts the files of cloud/ in place of the ones of the same name in src/,
 # force-pushed on every push to main (the pattern of abap2UI5's 702
 # branch). Checked by npm run lint:cloud before it is published. Nobody

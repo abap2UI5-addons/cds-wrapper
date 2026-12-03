@@ -1,7 +1,7 @@
 # cloud/ - the files of the branch `cloud`
 
 Every file here replaces the file of the same name in `src/` on the branch
-`cloud`, the version of rap-ext to link in ABAP Cloud.
+`cloud`, the version of rap-runtime to link in ABAP Cloud.
 The branch is `main` plus one commit that puts these files into `src/`,
 force-pushed by `.github/workflows/cloud-branch.yaml` on every push to `main`
 (like the 702 branch of abap2UI5) - so GitHub shows it 1 commit ahead of

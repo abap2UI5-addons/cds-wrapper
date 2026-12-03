@@ -1,16 +1,16 @@
-# rap-ext
+# rap-runtime
 
 [![abap2UI5-addons](https://img.shields.io/badge/abap2UI5--addons-library-1873b4)](https://github.com/abap2UI5-addons)
 [![ABAP](https://img.shields.io/badge/ABAP-Standard%20%E2%89%A5%207.58-blue)](#installation)
 [![abap2UI5](https://img.shields.io/badge/requires-abap2UI5-blue)](https://github.com/abap2UI5/abap2UI5)
-[![License](https://img.shields.io/github/license/abap2UI5-addons/rap-ext)](LICENSE)
+[![License](https://img.shields.io/github/license/abap2UI5-addons/rap-runtime)](LICENSE)
 <br>
-[![CI](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/rap-ext/ci.yaml?branch=main&label=CI)](https://github.com/abap2UI5-addons/rap-ext/actions/workflows/ci.yaml)
-[![check-abap2UI5](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fabap2UI5-addons%2Frap-ext%2Fbadges%2Fcheck-abap2ui5.json)](https://github.com/abap2UI5-addons/rap-ext/actions/workflows/ci.yaml)
-[![abap2UI5](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fabap2UI5-addons%2Frap-ext%2Fbadges%2Fabap2ui5.json)](https://github.com/abap2UI5-addons/rap-ext/actions/workflows/ci.yaml)
+[![CI](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/rap-runtime/ci.yaml?branch=main&label=CI)](https://github.com/abap2UI5-addons/rap-runtime/actions/workflows/ci.yaml)
+[![check-abap2UI5](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fabap2UI5-addons%2Frap-runtime%2Fbadges%2Fcheck-abap2ui5.json)](https://github.com/abap2UI5-addons/rap-runtime/actions/workflows/ci.yaml)
+[![abap2UI5](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fabap2UI5-addons%2Frap-runtime%2Fbadges%2Fabap2ui5.json)](https://github.com/abap2UI5-addons/rap-runtime/actions/workflows/ci.yaml)
 
 **Fiori-Elements-style apps for your CDS views, generated at runtime and
-rendered with abap2UI5.** rap-ext reads a CDS entity and its UI annotations
+rendered with abap2UI5.** rap-runtime reads a CDS entity and its UI annotations
 (metadata extensions included) and builds a list report, worklist, object
 page, overview page, value help or action dialog from them - writing through
 RAP where the entity is a business object. It is for ABAP developers on a
@@ -22,7 +22,7 @@ redefine any step of it with plain abap2UI5 view code.
 ## Why
 
 A CDS view with `@UI` annotations already says what its list, its filter bar
-and its object page look like. rap-ext turns those annotations into abap2UI5
+and its object page look like. rap-runtime turns those annotations into abap2UI5
 apps at runtime: create a floorplan with the name of the entity, call it with
 `nav_app_call`, and the screen is there. Every floorplan is a normal class -
 not FINAL, every rendering and event step a protected method - so where the
@@ -1407,7 +1407,7 @@ End-to-end still needs a system: install via abapGit and run
 
 Issues and pull requests are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md)
 and, for the rules of the code, [AGENTS.md](AGENTS.md). Security issues:
-the [security policy](https://github.com/abap2UI5-addons/rap-ext/security/policy).
+the [security policy](https://github.com/abap2UI5-addons/rap-runtime/security/policy).
 
 ## License
 

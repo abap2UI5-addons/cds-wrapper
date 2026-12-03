@@ -1,6 +1,6 @@
-# AGENTS.md — rap-ext
+# AGENTS.md — rap-runtime
 
-Single source of truth for agents working on the **abap2UI5 rap-ext**
+Single source of truth for agents working on the **abap2UI5 rap-runtime**
 addon — Fiori-Elements-style floorplans (List Report, Object Page, Worklist,
 Value Help, Overview Page, Action Dialog) generated at runtime from CDS
 views and their UI annotations, rendered with abap2UI5.
@@ -133,7 +133,7 @@ as CI does.
 - **This repository hosts the shared CI template of abap2UI5-addons**
   (`.github/ci/README.md`): the reusable `addon-*.yaml` workflows every addon
   calls, `.github/ci/pin-deps.mjs`, and `ci-template.yaml`, which checks
-  them. The GitHub releases of rap-ext (`ci-vX.Y.Z`) are releases of that
+  them. The GitHub releases of rap-runtime (`ci-vX.Y.Z`) are releases of that
   template - the addons' monthly bump moves their pin to the latest one. A
   change there reaches every addon: run `node --test ".github/ci/*.test.mjs"`
   and actionlint, and keep the inputs backwards compatible.

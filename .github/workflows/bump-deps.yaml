@@ -27,7 +27,7 @@ jobs:
       pull-requests: write
     uses: ./.github/workflows/addon-bump-deps.yaml
     with:
-      repository: abap2UI5-addons/rap-ext
+      repository: abap2UI5-addons/rap-runtime
       # `next`, not `latest`: main until a release has what the code needs
       # (MIN_RELEASE in scripts/core-pin.mjs)
       extra: node scripts/core-pin.mjs set "$(node scripts/core-pin.mjs next)"
